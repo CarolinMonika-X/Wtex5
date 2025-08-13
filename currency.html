@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Currency Converter</title>
+  <link rel="stylesheet" href="currency.css">
+</head>
+<body>
+
+<div class="box">
+  <h2>Currency Converter</h2>
+
+  <label>Amount:</label>
+  <input type="number" id="amount">
+
+  <label>From:</label>
+  <select id="from">
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+    <option value="GBP">GBP</option>
+    <option value="INR">INR</option>
+  </select>
+
+  <label>To:</label>
+  <select id="to">
+    <option value="USD">USD</option>
+    <option value="EUR">EUR</option>
+    <option value="GBP">GBP</option>
+    <option value="INR">INR</option>
+  </select>
+
+  <p id="result"></p>
+</div>
+
+<script>
+const rates = {
+  USD: { USD: 1, EUR: 0.92, GBP: 0.78, INR: 83.34 },
+  EUR: { USD: 1.09, EUR: 1, GBP: 0.85, INR: 90.45 },
+  GBP: { USD: 1.28, EUR: 1.17, GBP: 1, INR: 106.23 },
+  INR: { USD: 0.012, EUR: 0.011, GBP: 0.0094, INR: 1 }
+};
+
+function convert() {
+  let amt = document.getElementById("amount").value;
+  let from = document.getElementById("from").value;
+  let to = document.getElementById("to").value;
+
+  if (amt <= 0) {
+    document.getElementById("result").innerText = "";
+    return;
+  }
+
+  let converted = (amt * rates[from][to]).toFixed(2);
+  document.getElementById("result").innerText = `Converted: ${converted} ${to}`;
+}
+
+// Trigger conversion on input/change
+document.getElementById("amount").addEventListener("input", convert);
+document.getElementById("from").addEventListener("change", convert);
+document.getElementById("to").addEventListener("change", convert);
+</script>
+
+</body>
+</html>
